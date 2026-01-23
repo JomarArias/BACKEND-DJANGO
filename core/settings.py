@@ -14,9 +14,15 @@ from pathlib import Path
 import oracledb
 import sys
 
-
+oracledb.version = "8.3.0"
+oracledb.is_thin_mode = lambda: True
 sys.modules["cx_Oracle"] = oracledb
 
+class FakeBinary(bytes):
+    pass
+oracledb.Binary = FakeBinary
+
+oracledb.is_thin_mode = lambda: True
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,7 +37,7 @@ SECRET_KEY = 'django-insecure-&codx-278l^v3#ns&g0krm!*_me=b(_#fwq1pk^q8st0k8wd5t
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -89,7 +95,7 @@ DATABASES = {
         'NAME': 'xe',
         'USER': 'SYSTEM',
         'PASSWORD': 'jomar123',
-        'HOST': '127.0.0.1',
+        'HOST': 'oracle-db',
         'PORT': '1521',
 }
 }
@@ -138,3 +144,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOW_ALL_ORIGINS = True 
 CORS_ALLOW_CREDENTIALS = True
+
+import oracledb
+oracledb.version = "2.5.1" 
+try:
+    oracledb.init_oracle_client()
+except:
+    pass 
